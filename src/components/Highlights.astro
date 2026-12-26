@@ -1,0 +1,41 @@
+---
+import { formatDate, getHighlights } from "../lib/contributions";
+
+const highlights = getHighlights();
+---
+
+<section class="section" id="highlights" aria-labelledby="highlights-title">
+  <div class="wrap">
+    <h2 class="section-title" id="highlights-title">Highlights</h2>
+    <ul class="cards" aria-label="Highlighted performance results">
+      {
+        highlights.map((item) => (
+          <li class="card">
+            <a
+              class="card-link"
+              href={item.url}
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="card-metric">
+                <span class="card-delta">{item.delta}</span>
+                <span class="card-reading">{item.reading}</span>
+              </span>
+              <span class="card-label">{item.maxLabel}</span>
+              <h3 class="card-title">{item.title}</h3>
+              <span class="card-meta">
+                {item.project}#{item.prNumber}{" "}
+                <span aria-hidden="true">·</span>{" "}
+                <time datetime={item.date}>{formatDate(item.date)}</time>{" "}
+                <span aria-hidden="true">·</span>{" "}
+                <span class={`status status-${item.status}`}>
+                  {item.status}
+                </span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

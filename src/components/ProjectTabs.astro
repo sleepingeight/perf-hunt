@@ -1,0 +1,33 @@
+---
+import type { Project } from "../lib/contributions";
+
+interface Props {
+  projects: Project[];
+  total: number;
+  activeSlug: string;
+}
+
+const { projects, total, activeSlug } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<nav class="filters" aria-label="Filter by repository">
+  <a
+    class="filter-chip"
+    href={`${base}/`}
+    aria-current={activeSlug === "all" ? "page" : undefined}
+  >
+    All <span class="chip-count">{total}</span>
+  </a>
+  {
+    projects.map((project) => (
+      <a
+        class="filter-chip"
+        href={`${base}${project.path}`}
+        aria-current={activeSlug === project.slug ? "page" : undefined}
+      >
+        {project.name} <span class="chip-count">{project.count}</span>
+      </a>
+    ))
+  }
+</nav>

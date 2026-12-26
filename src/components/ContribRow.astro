@@ -1,0 +1,30 @@
+---
+import { formatDate, type Contribution } from "../lib/contributions";
+
+interface Props {
+  item: Contribution;
+}
+
+const { item } = Astro.props;
+const [reading, delta] = item.win.split(" · ");
+---
+
+<li class="pr-row" data-project={item.project} data-pr={item.prNumber}>
+  <a class="pr-link" href={item.url} target="_blank" rel="noopener">
+    <span class="pr-main">
+      <span class="pr-title">{item.title}</span>
+      <span class="pr-meta">
+        {item.project}#{item.prNumber}{" "}
+        <span aria-hidden="true">·</span>{" "}
+        <time datetime={item.date}>{formatDate(item.date)}</time>{" "}
+        <span aria-hidden="true">·</span>{" "}
+        <span class={`status status-${item.status}`}>{item.status}</span>
+      </span>
+    </span>
+    <span class="pr-summary">
+      <span class="pr-reading">{reading}</span>
+      <span class="pr-sep" aria-hidden="true">·</span>
+      <span class="pr-delta">{delta}</span>
+    </span>
+  </a>
+</li>

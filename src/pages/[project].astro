@@ -1,0 +1,58 @@
+---
+import type { GetStaticPaths } from "astro";
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import ProjectTabs from "../components/ProjectTabs.astro";
+import ContribRow from "../components/ContribRow.astro";
+import {
+  formatRepoCount,
+  getProjects,
+  getSiteStats,
+  type Project,
+} from "../lib/contributions";
+
+export const getStaticPaths: GetStaticPaths = () =>
+  getProjects().map((project) => ({
+    params: { project: project.slug },
+    props: { project },
+  }));
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const projects = getProjects();
+const stats = getSiteStats();
+
+const prLabel = project.count === 1 ? "pull request" : "pull requests";
+const pageTitle = `Perf Hunt · ${project.name}`;
+const pageDescription =
+  `Performance work in ${project.repos.join(", ")} by sleepingeight: ` +
+  `${project.count} upstream performance ${prLabel}, ${project.merged} merged ` +
+  `across ${formatRepoCount(project.repositoryCount)}.`;
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <Hero
+    title={`${project.name} performance work.`}
+    total={project.count}
+    merged={project.merged}
+    open={project.open}
+    repositories={project.repositoryCount}
+  />
+
+  <section class="section" id="pull-requests" aria-labelledby="prs-title">
+    <div class="wrap">
+      <h2 class="section-title" id="prs-title">Pull requests</h2>
+      <ProjectTabs
+        projects={projects}
+        total={stats.total}
+        activeSlug={project.slug}
+      />
+      <ol class="pr-list" aria-label="Performance pull requests">
+        {project.contributions.map((item) => <ContribRow item={item} />)}
+      </ol>
+    </div>
+  </section>
+</Layout>

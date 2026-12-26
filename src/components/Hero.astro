@@ -1,0 +1,33 @@
+---
+import InfinityMark from "./InfinityMark.astro";
+
+interface Props {
+  title: string;
+  total: number;
+  merged: number;
+  open: number;
+  repositories: number;
+}
+
+const { title, total, merged, open, repositories } = Astro.props;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-inner">
+    <InfinityMark class="hero-watermark" strokeWidth={0.55} />
+    <h1 id="hero-title" class="hero-title">{title}</h1>
+    <p class="hero-byline">by <span class="byline-name">sleepingeight</span></p>
+    <p class="hero-stats">
+      <span><strong>{total}</strong> PRs</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span><strong>{merged}</strong> merged</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span><strong>{open}</strong> open</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>
+        <strong>{repositories}</strong>
+        {repositories === 1 ? "repository" : "repositories"}
+      </span>
+    </p>
+  </div>
+</section>
